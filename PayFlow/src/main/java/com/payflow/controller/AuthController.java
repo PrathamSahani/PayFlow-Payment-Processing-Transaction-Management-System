@@ -1,0 +1,34 @@
+package com.payflow.controller;
+
+import com.payflow.dto.AuthResponse;
+import com.payflow.dto.LoginRequest;
+import com.payflow.dto.RegisterRequest;
+import com.payflow.service.AuthService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@Slf4j
+@RestController
+@RequestMapping("/api/auth")
+@RequiredArgsConstructor
+public class AuthController {
+    
+    private final AuthService authService;
+    
+    @PostMapping("/register")
+    public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
+        log.info("Registration request received");
+        AuthResponse response = authService.register(request);
+        return ResponseEntity.ok(response);
+    }
+    
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
+        log.info("Login request received");
+        AuthResponse response = authService.login(request);
+        return ResponseEntity.ok(response);
+    }
+}
